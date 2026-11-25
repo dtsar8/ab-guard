@@ -11,3 +11,9 @@ Differences from the maintained implementation in `bin/ab-guard.sh`:
 
 Dates: this copy was committed with the source file's last-change date (2026-11-25).
 Licence: Apache-2.0, published with the permission of the owner of rd electronic GmbH.
+
+Modules: `ab-guard-module.sh` (apt Pre-Invoke gate and stamp), `modules/apt_live_gate.sh`
+(live approval gate with durable stamp), `modules/protect_level.sh` (levels 0-5),
+`modules/protected_packages.sh` (seeds scan and drift), `modules/protected_platform.py`
+(platform scan). The first three reference files share helpers from the maintained
+implementation in `bin/ab-guard.sh`; they are kept as adapted reference code.
