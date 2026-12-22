@@ -12,4 +12,9 @@ Status: specification phase.
 
 Licence: Apache-2.0.
 
+Included: `reference/ab-guard-module.sh` — an adapted shell module (apt Pre-Invoke gate,
+guard stamp, scoped live operations) published under the Apache License 2.0. Identifiers,
+paths and comments were cleaned and renamed to the neutral `ab-guard` naming; the
+maintained implementation is `bin/ab-guard.sh`.
+
 Licence and permission: see [PERMISSION.md](PERMISSION.md).
