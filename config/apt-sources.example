@@ -1,0 +1,4 @@
+# APT sources allowed for ab-guard managed updates (template).
+# Only sources listed here, signed with the configured keyring, pass the policy check.
+deb [signed-by=/etc/ab-guard/repo-key.gpg] https://repo.example.internal/ubuntu noble main restricted
+deb [signed-by=/etc/ab-guard/repo-key.gpg] https://repo.example.internal/ubuntu noble-updates main restricted

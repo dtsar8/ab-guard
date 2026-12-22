@@ -1,0 +1,4 @@
+# Template — do not copy verbatim to /etc/sudoers.d. The installer writes the real rule
+# for the operator group; only the scoped commands below are allowed without a password.
+%abguard ALL=(root) NOPASSWD: /usr/local/sbin/ab-guard.sh slot rollback
+%abguard ALL=(root) NOPASSWD: /usr/local/sbin/ab-guard.sh resume *
