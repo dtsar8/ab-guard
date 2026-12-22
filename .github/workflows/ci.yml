@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shell-tests:
+    name: shell unit tests + shellcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Unit tests
+        run: bash tests/run_tests.sh
+      - name: Shellcheck
+        run: shellcheck bin/ab-guard.sh tests/run_tests.sh reference/modules/*.sh
+      - name: Syntax check reference Python module
+        run: python3 -m py_compile reference/modules/protected_platform.py
