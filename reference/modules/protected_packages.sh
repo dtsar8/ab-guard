@@ -36,8 +36,8 @@
 #//
 #//  Usage:
 #//    sudo ./ab-guard.sh protected-pkg-scan [PKG ...]   # Seeds aus Datei + Argumente
-#//    sudo ./ab-guard.sh protected-pkg-scan --scenario BMW-KI-docker [PKG ...]
-#//    sudo ./ab-guard.sh protected-pkg-baseline --scenario BMW-KI-docker  # current → baseline
+#//    sudo ./ab-guard.sh protected-pkg-scan --scenario demo-ai-docker [PKG ...]
+#//    sudo ./ab-guard.sh protected-pkg-baseline --scenario demo-ai-docker  # current → baseline
 #//    ./ab-guard.sh protected-pkg-list
 #//    Ablage: /var/lib/ab-guard/protected/<name>.{current,baseline}
 #//    SU: Filter schliesst alle Namen aus; Drift baseline↔jetzt → SU-Abbruch.
