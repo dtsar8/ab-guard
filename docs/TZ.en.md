@@ -37,7 +37,7 @@ may and may not change, checks before and after, an A/B slot with rollback, and 
 |---|---|
 | Ubuntu x86_64 / arm64 | Reference branch; A/B slots via directories and symlinks or packages |
 | Raspberry Pi OS (Debian) | Debian sources, kernel naming differs; architecture check before install is mandatory |
-| NVIDIA Jetson (L4T) | Vendor bootloader and kernel; replacing kernel/bootloader is forbidden below level 4; L4T version must match the package |
+| NVIDIA Jetson (L4T) | Vendor bootloader and kernel; kernel/bootloader are protected from level 1 on; L4T version must match the package |
 
 ## 4. Protection levels
 
@@ -52,7 +52,7 @@ The level is set by policy on the device and recorded in the inventory.
 | **4** | + curated ABI packages | Additionally curated packages whose update breaks AI, camera or boot (zone 4). This is the production default and the fail-closed value for a missing or invalid level. |
 | **5** | + whole tree | Additionally the full dependency closure including the base OS (`@closure`). |
 
-A level change requires a new signed policy. Level 4 cannot be lowered by a command on the device.
+A level change requires a new signed policy; lowering a level is not a device command.
 
 ## 5. Lists: formation and maintenance
 
@@ -145,7 +145,7 @@ Every operation and every snapshot is written to the device journal and availabl
 
 1. On a healthy device the snapshot matches `dpkg` and the policy.
 2. Installing a package outside the allow-list at level 3 is refused before any change and logged.
-3. Installing a broken package at level 4 ends in rollback; the previous version works and the device is reachable.
+3. Installing a broken package at level 3 or higher (guard active) ends in rollback; the previous version works and the device is reachable.
 4. A reboot mid-installation ends in a correct terminal state with no manual intervention.
 5. A manual install outside ab-guard shows up in the next snapshot as drift.
 6. Forbidden packages (kernel, bootloader, `systemd`, `sudo`, ab-guard itself) are not changed at any level.
@@ -175,7 +175,7 @@ tests/run_tests.sh   shell tests: inventory, policy, stamp, slots, update/rollba
 ```
 
 Steps: 1) skeleton and tests for pure comparison; 2) policies for levels 1–3; 3) stamp and apt hook;
-4) slots and rollback; 5) level 4 with health check; 6) daemon and periodic drift control.
+4) slots and rollback; 5) full protection with health check; 6) daemon and periodic drift control.
 
 Step 3 is implemented and tested (container on PC and on the device).
 

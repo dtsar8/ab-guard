@@ -38,7 +38,7 @@ A/B-Slot mit Rollback und laufende Drift-Kontrolle.
 |---|---|
 | Ubuntu x86_64 / arm64 | Referenz-Zweig; A/B-Slots über Verzeichnisse und Symlinks bzw. Pakete |
 | Raspberry Pi OS (Debian) | Debian-Quellen, Kernel heißt anders; Architekturprüfung vor der Installation Pflicht |
-| NVIDIA Jetson (L4T) | Bootloader und Kernel herstellerseitig; Ersetzen von Kernel/Bootloader unterhalb von Stufe 4 verboten; L4T-Versionsabgleich mit dem Paket Pflicht |
+| NVIDIA Jetson (L4T) | Bootloader und Kernel herstellerseitig; Kernel/Bootloader sind ab Stufe 1 geschützt; L4T-Versionsabgleich mit dem Paket Pflicht |
 
 ## 4. Schutzstufen
 
@@ -53,8 +53,7 @@ Die Stufe wird per Policy auf dem Gerät gewählt und in der Inventarisierung ve
 | **4** | + kuratierte ABI-Pakete | Zusätzlich kuratierte Pakete, deren Update KI, Kamera oder Boot bricht (Zone 4). Dies ist der Produktions-Standard und der fail-closed-Wert bei fehlender oder ungültiger Stufe. |
 | **5** | + ganzer Baum | Zusätzlich der gesamte Abhängigkeitsbaum inklusive Basis-OS (`@closure`). |
 
-Ein Stufenwechsel erfolgt nur durch eine neue, signierte Policy. Stufe 4 kann auf dem Gerät
-nicht per Befehl auf eine niedrigere Stufe gesenkt werden.
+Ein Stufenwechsel erfolgt nur durch eine neue, signierte Policy; eine Absenkung ist keine Geräteaktion.
 
 ## 5. Listen: Bildung und Pflege
 
@@ -145,7 +144,7 @@ Jede Operation und jeder Snapshot wird in das Journal des Geräts geschrieben un
 
 1. Auf einem fehlerfreien Gerät stimmt der Snapshot mit `dpkg` und mit der Policy überein.
 2. Die Installation eines Pakets außerhalb der Allow-Liste wird auf Stufe 3 vor jeder Änderung abgelehnt und protokolliert.
-3. Die Installation eines defekten Pakets auf Stufe 4 endet mit Rollback; die alte Version läuft, das Gerät ist erreichbar.
+3. Die Installation eines defekten Pakets ab Stufe 3 (Guard aktiv) endet mit Rollback; die alte Version läuft, das Gerät ist erreichbar.
 4. Ein Reboot mitten in der Installation endet ohne manuellen Eingriff in einem korrekten Endzustand.
 5. Eine manuelle Installation außerhalb von ab-guard ist im nächsten Snapshot als Drift sichtbar.
 6. Verbotene Pakete (Kernel, Bootloader, `systemd`, `sudo`, ab-guard selbst) werden auf keiner Stufe verändert.
@@ -175,7 +174,7 @@ tests/run_tests.sh   Shell-Tests: inventory, policy, stamp, slots, update/rollba
 ```
 
 Schritte: 1) Gerüst und Tests für reinen Abgleich; 2) Policies der Stufen 1–3; 3) Stempel und apt-Hook;
-4) Slots und Rollback; 5) Stufe 4 mit Health-Check; 6) Daemon und periodische Drift-Kontrolle.
+4) Slots und Rollback; 5) Vollschutz mit Health-Check; 6) Daemon und periodische Drift-Kontrolle.
 
 Schritt 3 ist umgesetzt und getestet (Container auf PC und auf dem Gerät).
 
