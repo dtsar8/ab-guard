@@ -11,3 +11,5 @@ Specification: [Deutsch (Hauptfassung)](docs/TZ.de.md) · [English](docs/TZ.en.m
 Status: specification phase.
 
 Licence: Apache-2.0.
+
+Licence and permission: see [PERMISSION.md](PERMISSION.md).
