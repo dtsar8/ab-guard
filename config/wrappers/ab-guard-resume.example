@@ -1,6 +1,8 @@
 #!/bin/sh
-# Fixed operation only: resume an interrupted update. The health command comes from
-# the installed policy file, never from the caller.
+# Root-owned fixed wrapper. External callers cannot pass arguments or commands:
+# the health command comes from the root-owned policy file, never from the caller.
 set -eu
+[ "$#" -eq 0 ] || { echo "ab-guard-resume: no arguments allowed" >&2; exit 2; }
 health=$(sed -n 's/^health_cmd=//p' /etc/ab-guard/policy.conf | head -1)
+[ -n "$health" ] || { echo "ab-guard-resume: no health_cmd in policy" >&2; exit 1; }
 exec /usr/local/sbin/ab-guard.sh resume --health "$health"

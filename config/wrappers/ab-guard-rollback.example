@@ -1,4 +1,6 @@
 #!/bin/sh
-# Fixed operation only: switch back to the previous slot. No arguments are accepted.
+# Root-owned fixed wrapper. External callers cannot pass arguments or commands:
+# any argument is rejected and the operation is always the same.
 set -eu
+[ "$#" -eq 0 ] || { echo "ab-guard-rollback: no arguments allowed" >&2; exit 2; }
 exec /usr/local/sbin/ab-guard.sh slot rollback

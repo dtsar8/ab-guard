@@ -105,3 +105,20 @@ Ohne gültigen Stempel verweigert apt die Installation (Hook-Exit 100, Journal-E
 Policy-Deny-Liste enthält das Paket. Vollständiger Szenario-Test:
 `scripts/test-apt-hook.sh` (expected output lines: `OK refused`, `OK policy block`,
 `OK installed`, `OK scoped install`, `PASS apt-hook`).
+
+## Root-Operationen über Wrapper
+
+Wichtige Root-Operationen werden nie direkt offengelegt. Der Operator (lokale Shell oder
+Remote-Kanal) kann `ab-guard.sh` nicht mit sudo aufrufen und keine eigenen Argumente,
+Kommandos oder Health-Checks übergeben. Die einzigen Einstiegspunkte sind zwei feste,
+Root-eigene Wrapper:
+
+- `ab-guard-rollback` — führt immer exakt `ab-guard.sh slot rollback` aus;
+- `ab-guard-resume` — führt immer `ab-guard.sh resume` aus, mit dem Health-Kommando aus
+  der Root-eigenen Policy-Datei.
+
+Beide Wrapper weisen jedes Argument zurück. Die Sudoers-Regel erlaubt der Operator-Gruppe
+nur diese zwei Wrapper-Pfade ohne Passwort (siehe `config/sudoers/ab-guard.example`), die
+Wrapper und ihr Verzeichnis gehören Root und sind für die Operator-Gruppe nicht schreibbar,
+und der systemd-Dienst läuft unprivilegiert. Eine Remote-Aktion bildet daher immer auf einen
+Wrapper-Namen ab, nie auf ein beliebiges Kommando (siehe `config/remote-actions.example.ini`).

@@ -105,3 +105,19 @@ Without a valid stamp, apt refuses the install (hook exit 100, journal entry in
 policy deny-list contains the package. Full scenario test:
 `scripts/test-apt-hook.sh` (expected output lines: `OK refused`, `OK policy block`,
 `OK installed`, `OK scoped install`, `PASS apt-hook`).
+
+## Root operations via wrappers
+
+Important root operations are never exposed directly. The operator (local shell or remote
+channel) cannot call `ab-guard.sh` with sudo and cannot pass arguments, commands or health
+checks of their own choosing. The only entry points are two fixed, root-owned wrappers:
+
+- `ab-guard-rollback` — always runs exactly `ab-guard.sh slot rollback`;
+- `ab-guard-resume` — always runs `ab-guard.sh resume`, with the health command taken
+  from the root-owned policy file.
+
+Both wrappers reject any argument. The sudoers rule grants the operator group passwordless
+execution of these two wrapper paths only (see `config/sudoers/ab-guard.example`), the wrappers
+and their directory are owned by root and are not writable by the operator group, and the
+systemd service runs unprivileged. A remote action therefore maps to a wrapper name, never to
+a free-form command (see `config/remote-actions.example.ini`).
