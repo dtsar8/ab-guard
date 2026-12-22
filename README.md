@@ -17,4 +17,4 @@ guard stamp, scoped live operations) published under the Apache License 2.0. Ide
 paths and comments were cleaned and renamed to the neutral `ab-guard` naming; the
 maintained implementation is `bin/ab-guard.sh`.
 
-Licence: Apache-2.0, published with the permission of the owner of RD-Electronic GmbH. See [PERMISSION.md](PERMISSION.md).
+Licence: Apache-2.0, published with the permission of the owner of rd electronic GmbH. See [PERMISSION.md](PERMISSION.md).
