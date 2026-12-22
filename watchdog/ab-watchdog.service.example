@@ -1,0 +1,22 @@
+[Unit]
+Description=Heartbeat watchdog for ab-guard protected services
+After=network.target
+
+[Service]
+Type=notify
+User=ab-guard
+ExecStart=/usr/local/sbin/ab-watchdog.sh
+Environment=WATCHDOG_HEARTBEAT_FILE=/run/ab-guard/heartbeat
+Environment=WATCHDOG_SERVICE=ab-guard.service
+Environment=WATCHDOG_MAX_AGE_S=120
+WatchdogSec=30s
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/run/ab-guard
+
+[Install]
+WantedBy=multi-user.target

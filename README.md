@@ -6,6 +6,10 @@ ab-guard takes a signed inventory of what is installed, enforces a policy of wha
 
 Protection levels: 0 free, 1 L4T core, 2 +L4T/JetPack, 3 +AI/container (guard mandatory), 4 +curated ABI packages (production default), 5 +whole dependency tree.
 
+Achieved results (prototype, verified 2026-12-22): 14 shell unit tests pass; the apt-hook
+container test passes all four scenarios (refusal without stamp, policy block, stamped
+install, scoped bypass) on a PC and on Jetson; protection levels 0-5 implemented in policy.
+
 Specification: [Deutsch (Hauptfassung)](docs/TZ.de.md) · [English](docs/TZ.en.md). Usage examples: [Deutsch](docs/USAGE.de.md) · [English](docs/USAGE.en.md).
 
 Status: prototype (bash implementation, shell tests, apt-hook container test verified on PC and Jetson).
