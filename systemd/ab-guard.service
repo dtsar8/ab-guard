@@ -1,11 +1,16 @@
 [Unit]
-Description=ab-guard package update guard
+Description=ab-guard package update guard (inventory on start)
 After=network.target
 
 [Service]
 Type=oneshot
+User=ab-guard
 ExecStart=/usr/local/sbin/ab-guard.sh inventory
-User=root
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/ab-guard
 
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fixed operation only: switch back to the previous slot. No arguments are accepted.
+set -eu
+exec /usr/local/sbin/ab-guard.sh slot rollback

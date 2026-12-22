@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fixed operation only: resume an interrupted update. The health command comes from
+# the installed policy file, never from the caller.
+set -eu
+health=$(sed -n 's/^health_cmd=//p' /etc/ab-guard/policy.conf | head -1)
+exec /usr/local/sbin/ab-guard.sh resume --health "$health"
