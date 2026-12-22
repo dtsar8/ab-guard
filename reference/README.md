@@ -10,4 +10,4 @@ Differences from the maintained implementation in `bin/ab-guard.sh`:
 - phases: chroot test application, phase 4 with a valid stamp, logged emergency override.
 
 Dates: this copy was committed with the source file's last-change date (2026-11-25).
-Permission: see [../PERMISSION.md](../PERMISSION.md).
+Licence: Apache-2.0, published with the permission of the owner of RD-Electronic GmbH.
