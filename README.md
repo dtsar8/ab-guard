@@ -4,11 +4,11 @@ Safe package updates and installations on Linux IoT and AI devices: NVIDIA Jetso
 
 ab-guard takes a signed inventory of what is installed, enforces a policy of what may and may not change, installs into an inactive A/B slot, runs a health check, and rolls back automatically when an update fails. A systemd daemon (`ab-guard.service`) watches the package manager, records every operation with a correlation id, and reports configuration drift.
 
-Protection levels: 0 off, 1 audit, 2 warn, 3 block, 4 full A/B protection.
+Protection levels: 0 free, 1 L4T core, 2 +L4T/JetPack, 3 +AI/container (guard mandatory), 4 +curated ABI packages (production default), 5 +whole dependency tree.
 
 Specification: [Deutsch (Hauptfassung)](docs/TZ.de.md) · [English](docs/TZ.en.md). Usage examples: [Deutsch](docs/USAGE.de.md) · [English](docs/USAGE.en.md).
 
-Status: specification phase.
+Status: prototype (bash implementation, shell tests, apt-hook container test verified on PC and Jetson).
 
 Licence: Apache-2.0.
 
