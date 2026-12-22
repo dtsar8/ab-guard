@@ -2,7 +2,7 @@
 
 #//*******************************************************************
 #//
-#//  Project:          ab Host (ab-guard)
+#//  Project:          ab-guard
 #//
 #//  System:           Linux (Debian/Ubuntu, NVIDIA Jetson/L4T)
 #//
@@ -10,7 +10,7 @@
 #//  Copyright:        rd electronic GmbH, Germany, 2026
 #//
 #//
-#//  Module name:      LIB/modules/15-apt/protected_packages.sh
+#//  Module name:      reference/modules/protected_packages.sh
 #//
 #//  History:
 #//    16.11.2026 V1.14.2 Fix     : Seeds/Szenario-Name pruefen — Optionen wie
