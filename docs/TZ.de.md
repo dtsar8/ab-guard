@@ -27,7 +27,7 @@ A/B-Slot mit Rollback und laufende Drift-Kontrolle.
 | G1 | Jederzeit wissen, was installiert ist | Inventarsnapshot stimmt mit `dpkg` auf dem Gerät überein |
 | G2 | Nur freigegebene Pakete, Versionen und Quellen erlauben | Installationsversuch eines verbotenen Pakets wird blockiert und protokolliert |
 | G3 | Nie ein Gerät mit nicht funktionierender Version zurücklassen | Defektes Paket → Health-Check-Fehlschlag → automatischer Rollback, alte Version läuft |
-| G4 | Ein Update kann den Bootvorgang nicht zerstören | Kernel/Bootloader/initramfs werden unter Stufe 4 nicht verändert |
+| G4 | Ein Update kann den Bootvorgang nicht zerstören | Kernel/Bootloader/initramfs werden ab Stufe 1 nicht verändert |
 | G5 | Drift ohne Update sichtbar machen | Manuelle Installation außerhalb von ab-guard wird im nächsten Snapshot erkannt |
 | G6 | Rollback nach Reboot mitten im Update | Operationszustand ist persistent; nach dem Start wird der korrekte Endzustand gemeldet |
 | G7 | Gleiche Codebasis auf allen Zielplattformen | Tests auf Ubuntu x86_64/arm64, Raspberry Pi OS, JetPack/L4T |
@@ -46,11 +46,12 @@ Die Stufe wird per Policy auf dem Gerät gewählt und in der Inventarisierung ve
 
 | Stufe | Name | Verhalten |
 |---|---|---|
-| **0** | Aus | ab-guard arbeitet nicht. Nur für Laborstände; Zustand wird als ungeschützt markiert. |
-| **1** | Beobachtung (Audit) | Inventarsnapshots und Journal. Änderungen erlaubt, werden aber erfasst. Drift ist im Bericht sichtbar. |
-| **2** | Warnung | Wie Stufe 1, plus Benachrichtigung des Operators bei jeder Änderung außerhalb der Freigabeliste. Blockiert nicht. |
-| **3** | Blockierung | Verboten: Pakete der Deny-Liste, Versionen außerhalb der Allow-Liste, unsignierte/fremde Quellen, Aufheben von `hold`. Die Operation wird vor der Installation abgelehnt und protokolliert. |
-| **4** | Vollschutz (A/B) | Nur Pakete aus der signierten Allow-Liste. Installation in den inaktiven Slot, Health-Check mit Timeout, atomares Umschalten, automatischer Rollback bei Fehlschlag. Kernel, Bootloader und initramfs werden von dieser Operation überhaupt nicht berührt. |
+| **0** | Frei | Keine Schutzklasse aktiv; Änderungen sind möglich und werden nur protokolliert. |
+| **1** | L4T-Kern | Kernel, Bootloader, Firmware und initrd der L4T-Plattform sind geschützt (`config/protect-seeds.conf`, Zone 1). |
+| **2** | + L4T/JetPack | Zusätzlich alle L4T- und JetPack-Pakete (Zone 2), Entwicklerstand. |
+| **3** | + KI/Container | Zusätzlich CUDA-, TensorRT-, OpenCV-, VPI- und Container-Pakete (Zone 3). Ab dieser Stufe ist der A/B-Guard Pflicht. |
+| **4** | + kuratierte ABI-Pakete | Zusätzlich kuratierte Pakete, deren Update KI, Kamera oder Boot bricht (Zone 4). Dies ist der Produktions-Standard und der fail-closed-Wert bei fehlender oder ungültiger Stufe. |
+| **5** | + ganzer Baum | Zusätzlich der gesamte Abhängigkeitsbaum inklusive Basis-OS (`@closure`). |
 
 Ein Stufenwechsel erfolgt nur durch eine neue, signierte Policy. Stufe 4 kann auf dem Gerät
 nicht per Befehl auf eine niedrigere Stufe gesenkt werden.

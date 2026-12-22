@@ -26,7 +26,7 @@ may and may not change, checks before and after, an A/B slot with rollback, and 
 | G1 | Know what is installed at any moment | An inventory snapshot matches `dpkg` on the device |
 | G2 | Allow only approved packages, versions and sources | Installing a forbidden package is blocked and logged |
 | G3 | Never leave a device running a broken version | Broken package → health-check failure → automatic rollback, previous version works |
-| G4 | An update cannot break booting | Kernel, bootloader and initramfs are not changed below level 4 |
+| G4 | An update cannot break booting | Kernel, bootloader and initramfs are not changed from level 1 on |
 | G5 | See drift without updates | A manual install outside ab-guard appears in the next snapshot |
 | G6 | Rollback after a reboot mid-update | Operation state is persistent; after boot the correct terminal state is reported |
 | G7 | One codebase for all target platforms | Tests on Ubuntu x86_64/arm64, Raspberry Pi OS, JetPack/L4T |
@@ -45,11 +45,12 @@ The level is set by policy on the device and recorded in the inventory.
 
 | Level | Name | Behaviour |
 |---|---|---|
-| **0** | Off | ab-guard does not run. Lab benches only; the state is flagged as unprotected. |
-| **1** | Audit | Inventory snapshots and journal. Changes are allowed but recorded. Drift is visible in the report. |
-| **2** | Warn | As level 1, plus operator notification for every change outside the allow-list. Does not block. |
-| **3** | Block | Forbidden: deny-listed packages, versions outside the allow-list, unsigned/foreign sources, removing `hold`. The operation is refused before installation and logged. |
-| **4** | Full protection (A/B) | Packages from the signed allow-list only. Install into the inactive slot, health check with timeout, atomic switch, automatic rollback on failure. Kernel, bootloader and initramfs are not touched by this operation at all. |
+| **0** | Free | No protection class active; changes are possible and only logged. |
+| **1** | L4T core | Kernel, bootloader, firmware and initrd of the L4T platform are protected (`config/protect-seeds.conf`, zone 1). |
+| **2** | + L4T/JetPack | Additionally all L4T and JetPack packages (zone 2), developer state. |
+| **3** | + AI/container | Additionally CUDA, TensorRT, OpenCV, VPI and container packages (zone 3). From this level the A/B guard is mandatory. |
+| **4** | + curated ABI packages | Additionally curated packages whose update breaks AI, camera or boot (zone 4). This is the production default and the fail-closed value for a missing or invalid level. |
+| **5** | + whole tree | Additionally the full dependency closure including the base OS (`@closure`). |
 
 A level change requires a new signed policy. Level 4 cannot be lowered by a command on the device.
 
