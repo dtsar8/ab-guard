@@ -6,7 +6,7 @@ ab-guard takes a signed inventory of what is installed, enforces a policy of wha
 
 Protection levels: 0 off, 1 audit, 2 warn, 3 block, 4 full A/B protection.
 
-Specification: [Deutsch (Hauptfassung)](docs/TZ.de.md) · [English](docs/TZ.en.md).
+Specification: [Deutsch (Hauptfassung)](docs/TZ.de.md) · [English](docs/TZ.en.md). Usage examples: [Deutsch](docs/USAGE.de.md) · [English](docs/USAGE.en.md).
 
 Status: specification phase.
 
