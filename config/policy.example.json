@@ -1,9 +1,0 @@
-{
-  "level": 3,
-  "allow": {
-    "example-app": {"version": "any", "source": "https://repo.example.internal/ubuntu"},
-    "python3": {"version": "any"}
-  },
-  "deny": ["linux-image-generic", "systemd", "sudo", "openssh-server", "ab-guard"],
-  "hold": ["linux-image-generic", "systemd"]
-}

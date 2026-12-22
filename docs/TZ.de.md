@@ -166,18 +166,11 @@ Der zu reproduzierende Mechanismus — durch Neimplementierung, nicht durch Kopi
 ## 11. Repository-Gerüst und Umsetzung in Schritten
 
 ```
-ab_guard/            Paket (nur stdlib)
-  inventory.py       dpkg/hold/Service-Snapshot, Snapshot-Vergleich
-  policy.py          JSON-Policy: Stufe, Allow/Deny/Hold, Entscheidung pro Paket
-  stamp.py           Guard-Stempel: schreiben, Ablauf prüfen, löschen
-  slots.py           A/B-Slots, atomares Umschalten, Rollback, persistenter Zustand
-  health.py          Health-Check per Kommando mit Timeout
-  apt_hook.py        apt-Pre-Install-Hook: Stempel, scoped Bypass, Policy-Deny, Journal
-  cli.py             Kommandos: snapshot, check, stamp, slot
-config/policy.example.json
+bin/ab-guard.sh      inventory, policy check, stamp, slots, update/resume, apt hook
+config/policy.example.conf
 systemd/ab-guard.service
 scripts/test-apt-hook.sh
-tests/               unittest: inventory, policy, stamp, slots, apt hook
+tests/run_tests.sh   Shell-Tests: inventory, policy, stamp, slots, update/rollback
 ```
 
 Schritte: 1) Gerüst und Tests für reinen Abgleich; 2) Policies der Stufen 1–3; 3) Stempel und apt-Hook;

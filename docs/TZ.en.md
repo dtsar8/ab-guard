@@ -166,18 +166,11 @@ The mechanism to reproduce — by reimplementation, not by copying:
 ## 11. Repository layout and stepwise implementation
 
 ```
-ab_guard/            package (stdlib only)
-  inventory.py       dpkg/hold/service snapshot, snapshot diff
-  policy.py          JSON policy: level, allow/deny/hold, per-package decision
-  stamp.py           guard stamp: write, expiry check, clear
-  slots.py           A/B slots, atomic switch, rollback, persistent state
-  health.py          health check by command with timeout
-  apt_hook.py        apt pre-install hook: stamp, scoped bypass, policy deny, journal
-  cli.py             commands: snapshot, check, stamp, slot
-config/policy.example.json
+bin/ab-guard.sh      inventory, policy check, stamp, slots, update/resume, apt hook
+config/policy.example.conf
 systemd/ab-guard.service
 scripts/test-apt-hook.sh
-tests/               unittest: inventory, policy, stamp, slots, apt hook
+tests/run_tests.sh   shell tests: inventory, policy, stamp, slots, update/rollback
 ```
 
 Steps: 1) skeleton and tests for pure comparison; 2) policies for levels 1–3; 3) stamp and apt hook;
